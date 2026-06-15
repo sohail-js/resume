@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdul Sohail | Full-Stack Engineer & AI-Native Builder</title>
+  <style>
+    :root {
+      --navy: #111827;
+      --ink: #172033;
+      --muted: #667085;
+      --blue: #2563eb;
+      --violet: #7c3aed;
+      --cyan: #0891b2;
+      --page: #f7f9fc;
+      --pale-blue: #eff6ff;
+      --pale-violet: #f5f3ff;
+      --line: #dde5f0;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: #d9dde4;
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      position: relative;
+      width: 8.5in;
+      height: 11in;
+      margin: 24px auto;
+      overflow: hidden;
+      background: var(--page);
+      box-shadow: 0 8px 30px rgb(15 23 42 / 18%);
+    }
+
+    .hero {
+      position: relative;
+      height: 1.62in;
+      padding: .34in .58in .18in;
+      overflow: hidden;
+      color: white;
+      background: var(--navy);
+      border-left: .11in solid var(--blue);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      content: "";
+      border-radius: 50%;
+    }
+
+    .hero::before {
+      width: 1.25in;
+      height: 1.25in;
+      right: -.28in;
+      top: -.62in;
+      background: var(--violet);
+    }
+
+    .hero::after {
+      width: .84in;
+      height: .84in;
+      right: -.39in;
+      bottom: -.38in;
+      background: var(--cyan);
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .eyebrow {
+      margin-bottom: 4px;
+      color: #22d3ee;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      margin: 0 0 2px;
+      font-size: 37px;
+      line-height: 1;
+      letter-spacing: .01em;
+    }
+
+    .headline {
+      margin-bottom: 5px;
+      color: #dce8ff;
+      font-size: 13px;
+    }
+
+    .location {
+      margin-bottom: 5px;
+      color: #d4dceb;
+      font-size: 10px;
+    }
+
+    .contact-list {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      color: #7dd3fc;
+      font-size: 9px;
+      white-space: nowrap;
+    }
+
+    .contact-list a {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .icon {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1.83in 1fr;
+      gap: .15in;
+      height: 8.92in;
+      padding: .26in .55in .18in;
+    }
+
+    .sidebar {
+      height: 100%;
+      padding: 10px 11px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .side-title {
+      margin: 8px 0 5px;
+      color: var(--blue);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .side-title:first-child { margin-top: 0; }
+
+    .side-item { margin-bottom: 5px; }
+    .side-item strong {
+      display: block;
+      margin-bottom: 1px;
+      color: var(--navy);
+      font-size: 9.5px;
+    }
+
+    .side-item p,
+    .side-lines {
+      margin: 0;
+      font-size: 8.8px;
+      line-height: 1.28;
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid #c8d9fa;
+    }
+
+    .chip {
+      padding: 4px 2px;
+      color: var(--blue);
+      background: var(--pale-blue);
+      border: 1px solid white;
+      font-size: 8px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .selected-work a {
+      display: block;
+      margin: 2px 0;
+      color: var(--blue);
+      font-size: 8.8px;
+      font-weight: 700;
+    }
+
+    .main { min-width: 0; }
+
+    .summary {
+      margin-bottom: 7px;
+      padding: 9px 10px;
+      background: var(--pale-violet);
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid var(--violet);
+      font-size: 10px;
+      line-height: 1.34;
+    }
+
+    .summary strong { color: var(--violet); }
+
+    .section-title {
+      display: flex;
+      align-items: flex-end;
+      height: 20px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title span {
+      padding-bottom: 3px;
+      color: var(--navy);
+      border-bottom: 3px solid var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .section-title.violet span { border-color: var(--violet); }
+
+    .role {
+      margin-bottom: 5px;
+      padding: 7px 9px 6px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+    }
+
+    .role.violet { border-left-color: var(--violet); }
+    .role.cyan { border-left-color: var(--cyan); }
+
+    .role-header {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .role h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 12px;
+      line-height: 1.15;
+    }
+
+    .dates {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .company {
+      margin-top: 1px;
+      color: var(--blue);
+      font-size: 9.5px;
+      font-weight: 800;
+    }
+
+    .place {
+      margin: 1px 0 3px;
+      color: var(--muted);
+      font-size: 8.5px;
+      font-style: italic;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 15px;
+    }
+
+    li {
+      margin: 2px 0;
+      padding-left: 1px;
+      font-size: 9.2px;
+      line-height: 1.24;
+    }
+
+    li::marker { color: var(--blue); }
+    .violet li::marker { color: var(--violet); }
+    .cyan li::marker { color: var(--cyan); }
+
+    .principle {
+      padding: 7px 9px;
+      color: var(--violet);
+      background: var(--pale-violet);
+      border: 1px solid #ddd6fe;
+      font-size: 10px;
+      font-style: italic;
+      font-weight: 800;
+    }
+
+    footer {
+      position: absolute;
+      right: .55in;
+      bottom: .16in;
+      left: .55in;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 4px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    @media print {
+      @page { size: Letter; margin: 0; }
+      html, body { background: white; }
+      .page { margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">FULL-STACK ENGINEER / AI-NATIVE BUILDER</div>
+        <h1>ABDUL SOHAIL</h1>
+        <div class="headline">Deep frontend expertise. End-to-end product ownership. Exceptional learning velocity.</div>
+        <div class="location">Hyderabad, India &nbsp; / &nbsp; +91 70133 50772</div>
+        <nav class="contact-list" aria-label="Contact links">
+          <a href="mailto:abdulsohailmohd2@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            abdulsohailmohd2@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/sohail-js">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a3 3 0 0 1 6 0v4M12 10v7"/></svg>
+            linkedin.com/in/sohail-js
+          </a>
+          <a href="https://github.com/sohail-js">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 2a13.4 13.4 0 0 0-6 0C5.8.1 4.7.5 4.7.5A5 5 0 0 0 4.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 9 18v4"/></svg>
+            github.com/sohail-js
+          </a>
+          <a href="https://youtube.com/@JavaScriptWithSohail">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M22 12s0-4-1-6c-.6-1.1-1.3-1.3-2.5-1.5C16.8 4.2 12 4.2 12 4.2s-4.8 0-6.5.3C4.3 4.7 3.6 4.9 3 6c-1 2-1 6-1 6s0 4 1 6c.6 1.1 1.3 1.3 2.5 1.5 1.7.3 6.5.3 6.5.3s4.8 0 6.5-.3c1.2-.2 1.9-.4 2.5-1.5 1-2 1-6 1-6Z"/><path d="m10 9 5 3-5 3Z"/></svg>
+            youtube.com/@JavaScriptWithSohail
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="content">
+      <aside class="sidebar">
+        <div class="side-title">Signature Strengths</div>
+        <div class="side-item"><strong>Rapid learner</strong><p>Becomes productive quickly in unfamiliar domains.</p></div>
+        <div class="side-item"><strong>AI-native execution</strong><p>Uses AI development tools to expand capability and delivery speed.</p></div>
+        <div class="side-item"><strong>End-to-end ownership</strong><p>Ships across product, frontend, backend, and data.</p></div>
+        <div class="side-item"><strong>Frontend craft</strong><p>Deep experience in polished UX and web performance.</p></div>
+
+        <div class="side-title">Core Stack</div>
+        <div class="chips">
+          <div class="chip">JavaScript</div><div class="chip">TypeScript</div>
+          <div class="chip">React</div><div class="chip">Angular</div>
+          <div class="chip">HTML / CSS</div><div class="chip">Sass</div>
+          <div class="chip">GraphQL</div><div class="chip">Node.js</div>
+          <div class="chip">Vite</div><div class="chip">Git</div>
+        </div>
+
+        <div class="side-title">Highlights</div>
+        <div class="side-lines">AI integrations<br>Full-stack delivery<br>Claude Code<br>Internal SDKs<br>Mentoring<br>Web performance</div>
+
+        <div class="side-title">Recognition</div>
+        <div class="side-item"><strong>1st Place</strong><p>Gainsight Global Search hackathon</p></div>
+        <div class="side-item"><strong>Trainee of the Year</strong><p>XIT Solutions, 2018</p></div>
+
+        <div class="side-title">Education</div>
+        <div class="side-item"><strong>B.E. Information Technology</strong><p>Muffakham Jah College of Engineering & Technology / 2018</p></div>
+
+        <div class="side-title">Selected Work</div>
+        <div class="selected-work">
+          <a href="https://youtube.com/@JavaScriptWithSohail">JavaScript With Sohail</a>
+          <a href="https://windows-js.web.app/">Windows.js</a>
+          <a href="http://ludo-js.web.app/">Ludo Game</a>
+          <a href="https://sorting-visualizer-js.firebaseapp.com/">Sorting Visualizer</a>
+        </div>
+      </aside>
+
+      <article class="main">
+        <div class="summary"><strong>AI-native full-stack engineer and exceptionally quick learner</strong> with 8+ years of experience shipping polished, high-performance software. Built deep frontend expertise, progressed to Lead UI Engineer at Gainsight, and now owns features end to end at an early-stage AI reporting startup. Thrives in unfamiliar problem spaces by learning rapidly, directing AI development tools effectively, and turning ambitious ideas into dependable products.</div>
+
+        <div class="section-title"><span>Experience</span></div>
+
+        <section class="role violet">
+          <div class="role-header"><h2>Full-Stack Engineer</h2><div class="dates">Apr 2025 – Present</div></div>
+          <div class="company">Early-stage AI Reporting Startup</div>
+          <div class="place">Remote / Hyderabad, India</div>
+          <ul>
+            <li>Expanded from frontend engineering into full-stack ownership, rapidly learning backend and database development to ship complete features.</li>
+            <li>Building AI-powered reporting capabilities and cutting-edge AI integrations across the product.</li>
+            <li>Using AI development tools, including Claude Code, as a force multiplier to deliver across unfamiliar domains.</li>
+            <li>Operating with broad ownership in a fast-moving, sub-20-person startup spanning product, frontend, backend, and data.</li>
+          </ul>
+        </section>
+
+        <section class="role">
+          <div class="role-header"><h2>Lead / Senior / Software Engineer – UI</h2><div class="dates">Jun 2020 – Jun 2025</div></div>
+          <div class="company">Gainsight</div>
+          <div class="place">Hyderabad, India</div>
+          <ul>
+            <li>Progressed from Software Engineer to Lead UI Engineer while mentoring engineers and contributing to the internal SDK team.</li>
+            <li>Designed and built a Global Search solution that earned first place at an internal hackathon.</li>
+            <li>Promoted to Senior Software Engineer just nine months after joining.</li>
+          </ul>
+        </section>
+
+        <section class="role cyan">
+          <div class="role-header"><h2>Software Engineer – Front End</h2><div class="dates">Aug 2018 – Jun 2020</div></div>
+          <div class="company">XIT Solutions Inc.</div>
+          <div class="place">Hyderabad, India</div>
+          <ul>
+            <li>Improved web performance through advanced optimization and automated workflows; elevated UX through micro-interactions.</li>
+            <li>Completed a six-month internship curriculum in 2.5 months and earned “Trainee of the Year 2018.”</li>
+          </ul>
+        </section>
+
+        <section class="role cyan">
+          <div class="role-header"><h2>Freelance Web Developer</h2><div class="dates">Jan 2017 – Aug 2018</div></div>
+          <div class="company">Independent</div>
+          <div class="place">Hyderabad, India</div>
+          <ul><li>Built an e-learning platform and automated recurring processes for nonprofit organizations.</li></ul>
+        </section>
+
+        <div class="section-title violet"><span>Operating Principle</span></div>
+        <div class="principle">“Learn quickly, ask better questions, and drive powerful tools toward real outcomes.”</div>
+      </article>
+    </section>
+
+    <footer><span>ABDUL SOHAIL / FULL-STACK ENGINEER & AI-NATIVE BUILDER</span><span>01</span></footer>
+  </main>
+</body>
+</html>
