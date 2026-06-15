@@ -167,7 +167,7 @@
       display: block;
       margin-bottom: 1px;
       color: var(--navy);
-      font-size: 10px;
+      font-size: 11px;
     }
 
     .side-item p,
@@ -268,18 +268,26 @@
       white-space: nowrap;
     }
 
+    .duration { color: var(--blue); }
+
     .company {
-      margin-top: 1px;
+      display: inline;
       color: var(--blue);
-      font-size: 11.8px;
+      font-size: 12.5px;
       font-weight: 800;
     }
 
     .place {
-      margin: 2px 0 4px;
+      display: inline;
       color: var(--muted);
       font-size: 10.8px;
       font-style: italic;
+    }
+
+    .place::after {
+      display: block;
+      margin-bottom: 4px;
+      content: "";
     }
 
     ul {
@@ -290,8 +298,8 @@
     li {
       margin: 3.5px 0;
       padding-left: 1px;
-      font-size: 11.8px;
-      line-height: 1.37;
+      font-size: 12.4px;
+      line-height: 1.38;
     }
 
     li::marker { color: var(--blue); }
@@ -308,7 +316,7 @@
       font-weight: 800;
     }
 
-    footer {
+    /* footer {
       position: absolute;
       right: .55in;
       bottom: .16in;
@@ -320,7 +328,7 @@
       border-top: 1px solid var(--line);
       font-size: 7px;
       font-weight: 800;
-    }
+    } */
 
     @media print {
       @page { size: Letter; margin: 0; }
@@ -376,7 +384,7 @@
         </div>
 
         <div class="side-title">Highlights</div>
-        <div class="side-lines">AI integrations<br>Full-stack delivery<br>Claude Code<br>Internal SDKs<br>Mentoring<br>Web performance</div>
+        <div class="side-lines">AI integrations<br>Full-stack delivery<br>Mentoring<br>Web performance</div>
 
         <div class="side-title">Recognition</div>
         <div class="side-item"><strong>1st Place</strong><p>Gainsight Global Search hackathon</p></div>
@@ -395,12 +403,12 @@
       </aside>
 
       <article class="main">
-        <div class="summary"><strong>AI-native full-stack engineer and exceptionally quick learner</strong> with 8+ years of experience shipping polished, high-performance software. Built deep frontend expertise, progressed to Lead UI Engineer at Gainsight, and now owns features end to end at an early-stage AI reporting startup. Thrives in unfamiliar problem spaces by learning rapidly, directing AI development tools effectively, and turning ambitious ideas into dependable products.</div>
+        <div class="summary"><strong>AI-native full-stack engineer and exceptionally quick learner</strong> with <strong id="total-experience">9+ years of experience</strong> shipping polished, high-performance software. Built deep frontend expertise, progressed to Lead UI Engineer at Gainsight, and now owns features end to end at an early-stage AI reporting startup. Thrives in unfamiliar problem spaces by learning rapidly, directing AI development tools effectively, and turning ambitious ideas into dependable products.</div>
 
         <div class="section-title"><span>Experience</span></div>
 
         <section class="role violet">
-          <div class="role-header"><h2>Full-Stack Engineer</h2><div class="dates">Apr 2025 – Present</div></div>
+          <div class="role-header"><h2>Full-Stack Engineer</h2><div class="dates">Apr 2025 – Present <span class="duration" data-start="2025-04"></span></div></div>
           <div class="company">Early-stage AI Reporting Startup</div>
           <div class="place">Remote / Hyderabad, India</div>
           <ul>
@@ -412,7 +420,7 @@
         </section>
 
         <section class="role">
-          <div class="role-header"><h2>Lead / Senior / Software Engineer – UI</h2><div class="dates">Jun 2020 – Jun 2025</div></div>
+          <div class="role-header"><h2>Lead / Senior / Software Engineer – UI</h2><div class="dates">Jun 2020 – Jun 2025 <span class="duration" data-start="2020-06" data-end="2025-06"></span></div></div>
           <div class="company">Gainsight</div>
           <div class="place">Hyderabad, India</div>
           <ul>
@@ -423,7 +431,7 @@
         </section>
 
         <section class="role cyan">
-          <div class="role-header"><h2>Software Engineer – Front End</h2><div class="dates">Aug 2018 – Jun 2020</div></div>
+          <div class="role-header"><h2>Software Engineer – Front End</h2><div class="dates">Aug 2018 – Jun 2020 <span class="duration" data-start="2018-08" data-end="2020-06"></span></div></div>
           <div class="company">XIT Solutions Inc.</div>
           <div class="place">Hyderabad, India</div>
           <ul>
@@ -433,7 +441,7 @@
         </section>
 
         <section class="role cyan">
-          <div class="role-header"><h2>Freelance Web Developer</h2><div class="dates">Jan 2017 – Aug 2018</div></div>
+          <div class="role-header"><h2>Freelance Web Developer</h2><div class="dates">Jan 2017 – Aug 2018 <span class="duration" data-start="2017-01" data-end="2018-08"></span></div></div>
           <div class="company">Independent</div>
           <div class="place">Hyderabad, India</div>
           <ul><li>Built an e-learning platform and automated recurring processes for nonprofit organizations.</li></ul>
@@ -444,7 +452,32 @@
       </article>
     </section>
 
-    <footer><span>ABDUL SOHAIL / FULL-STACK ENGINEER & AI-NATIVE BUILDER</span><span>01</span></footer>
+    <!-- <footer><span>ABDUL SOHAIL / FULL-STACK ENGINEER & AI-NATIVE BUILDER</span><span>01</span></footer> -->
   </main>
+  <script>
+    const formatDuration = (startValue, endValue) => {
+      const [startYear, startMonth] = startValue.split("-").map(Number);
+      const endDate = endValue ? new Date(`${endValue}-01T00:00:00`) : new Date();
+      const totalMonths = Math.max(
+        0,
+        (endDate.getFullYear() - startYear) * 12 + endDate.getMonth() - (startMonth - 1)
+      );
+      const years = Math.floor(totalMonths / 12);
+      const months = totalMonths % 12;
+      const parts = [];
+
+      if (years) parts.push(`${years} yr${years === 1 ? "" : "s"}`);
+      if (months) parts.push(`${months} mo${months === 1 ? "" : "s"}`);
+
+      return `(${parts.join(" ") || "Less than 1 mo"})`;
+    };
+
+    document.querySelectorAll(".duration").forEach((element) => {
+      element.textContent = formatDuration(element.dataset.start, element.dataset.end);
+    });
+
+    document.querySelector("#total-experience").textContent =
+      `${formatDuration("2018-01").slice(1, -1)} of experience`;
+  </script>
 </body>
 </html>
